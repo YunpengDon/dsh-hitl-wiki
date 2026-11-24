@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>dsh-hitl 使用与实现说明 · dsh-hitl manual</title>
-<meta name="description" content="dsh-hitl 插件手册（中文 / English）：挂载、门禁、呈现三层结构，含接入步骤、选项参考与排查手册。">
+<title data-zh="dsh-hitl 使用与实现说明 · dsh-hitl manual" data-en="dsh-hitl: Usage and Implementation · dsh-hitl manual">dsh-hitl 使用与实现说明 · dsh-hitl manual</title>
+<meta name="description" content="dsh-hitl 插件手册（中文 / English）：挂载、门禁、呈现三层结构，含接入步骤、选项参考与排查手册。" data-zh-content="dsh-hitl 插件手册（中文 / English）：挂载、门禁、呈现三层结构，含接入步骤、选项参考与排查手册。" data-en-content="dsh-hitl manual (English / 中文): the mounting, gate, and presentation layers, with setup steps, an option reference, and a troubleshooting guide.">
 <style>
 :root{
   /* 与 dsh-hitl landing page 对齐的视觉系统 */
@@ -261,7 +261,7 @@ footer.doc-foot{margin-top:var(--space-7);padding-top:var(--space-4);border-top:
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <div class="brand">
-      <span class="brand-name">dsh-hitl 使用与实现说明</span>
+      <span class="brand-name" data-zh="dsh-hitl 使用与实现说明" data-en="dsh-hitl: Usage and Implementation">dsh-hitl 使用与实现说明</span>
       <span class="brand-sub" data-zh="在工具执行前增加人工审核" data-en="Adds human review before tools run">在工具执行前增加人工审核</span>
     </div>
     <div class="search">
@@ -5394,6 +5394,10 @@ because the line is narrow    → the proposal must be computed host-side, and t
       Array.prototype.forEach.call(document.querySelectorAll('[data-zh-placeholder]'), function (el) {
         var value = el.getAttribute('data-' + lang + '-placeholder');
         if (value !== null) el.setAttribute('placeholder', value);
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-zh-content]'), function (el) {
+        var value = el.getAttribute('data-' + lang + '-content');
+        if (value !== null) el.setAttribute('content', value);
       });
       Array.prototype.forEach.call(document.querySelectorAll('[data-zh-aria]'), function (el) {
         var value = el.getAttribute('data-' + lang + '-aria');
