@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-zh="dsh-hitl 使用与实现说明 · dsh-hitl manual" data-en="dsh-hitl: Usage and Implementation · dsh-hitl manual">dsh-hitl 使用与实现说明 · dsh-hitl manual</title>
-<meta name="description" content="dsh-hitl 插件手册（中文 / English）：挂载、门禁、呈现三层结构，含接入步骤、选项参考与排查手册。" data-zh-content="dsh-hitl 插件手册（中文 / English）：挂载、门禁、呈现三层结构，含接入步骤、选项参考与排查手册。" data-en-content="dsh-hitl manual (English / 中文): the mounting, gate, and presentation layers, with setup steps, an option reference, and a troubleshooting guide.">
+<title data-zh="DeepSeek Harness 人工审核 · 使用与实现说明" data-en="DeepSeek Harness Human Review · Usage and Implementation">DeepSeek Harness 人工审核 · 使用与实现说明</title>
+<meta name="description" content="DeepSeek Harness 人工审核（dsh-hitl）使用与实现说明：保护范围、挂载、门禁、呈现、文件保护、移动端与排错。" data-zh-content="DeepSeek Harness 人工审核（dsh-hitl）使用与实现说明：保护范围、挂载、门禁、呈现、文件保护、移动端与排错。" data-en-content="DeepSeek Harness Human Review (dsh-hitl) usage and implementation manual: protection scope, mounting, gate, presentation, file protection, mobile review and troubleshooting.">
 <style>
 :root{
   /* 与 dsh-hitl landing page 对齐的视觉系统 */
@@ -261,8 +261,8 @@ footer.doc-foot{margin-top:var(--space-7);padding-top:var(--space-4);border-top:
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <div class="brand">
-      <span class="brand-name" data-zh="dsh-hitl 使用与实现说明" data-en="dsh-hitl: Usage and Implementation">dsh-hitl 使用与实现说明</span>
-      <span class="brand-sub" data-zh="在工具执行前增加人工审核" data-en="Adds human review before tools run">在工具执行前增加人工审核</span>
+      <span class="brand-name" data-zh="DeepSeek Harness 人工审核 · 使用与实现说明" data-en="DeepSeek Harness Human Review · Usage and Implementation">DeepSeek Harness 人工审核 · 使用与实现说明</span>
+      <span class="brand-sub" data-zh="在 AI 动手前先请你确认" data-en="Human review before AI acts">在 AI 动手前先请你确认</span>
     </div>
     <div class="search">
       <div class="search-field">
@@ -325,7 +325,7 @@ footer.doc-foot{margin-top:var(--space-7);padding-top:var(--space-4);border-top:
 <li class="lvl-2"><a href="#zh-8-4-与-dsh-其它机制的关系" data-id="zh-8-4-与-dsh-其它机制的关系" data-parent="zh-8-安全边界" data-title="8. 安全边界 › 与 DSH 其它机制的关系"><span class="num">8.4</span>与 DSH 其它机制的关系</a></li>
 <li class="nav-label">工程与排错</li>
 <li class="lvl-1"><a href="#zh-9-代码地图-改动生效与测试" data-id="zh-9-代码地图-改动生效与测试" data-title="9. 代码地图、改动生效与测试"><span class="num">9</span>代码地图、改动生效与测试</a></li>
-<li class="lvl-2"><a href="#zh-9-1-四个文件各管什么" data-id="zh-9-1-四个文件各管什么" data-parent="zh-9-代码地图-改动生效与测试" data-title="9. 代码地图、改动生效与测试 › 四个文件各管什么"><span class="num">9.1</span>四个文件各管什么</a></li>
+<li class="lvl-2"><a href="#zh-9-1-文件地图" data-id="zh-9-1-文件地图" data-parent="zh-9-代码地图-改动生效与测试" data-title="9. 代码地图、改动生效与测试 › 四个文件各管什么"><span class="num">9.1</span>四个文件各管什么</a></li>
 <li class="lvl-2"><a href="#zh-9-2-改哪个文件-怎么生效" data-id="zh-9-2-改哪个文件-怎么生效" data-parent="zh-9-代码地图-改动生效与测试" data-title="9. 代码地图、改动生效与测试 › 改哪个文件，怎么生效"><span class="num">9.2</span>改哪个文件，怎么生效</a></li>
 <li class="lvl-2"><a href="#zh-9-3-怎么验证它真的在跑" data-id="zh-9-3-怎么验证它真的在跑" data-parent="zh-9-代码地图-改动生效与测试" data-title="9. 代码地图、改动生效与测试 › 怎么验证它真的在跑"><span class="num">9.3</span>怎么验证它真的在跑</a></li>
 <li class="lvl-1"><a href="#zh-10-排查手册" data-id="zh-10-排查手册" data-title="10. 排查手册"><span class="num">10</span>排查手册</a></li>
@@ -335,6 +335,12 @@ footer.doc-foot{margin-top:var(--space-7);padding-top:var(--space-4);border-top:
 <li class="lvl-2"><a href="#zh-10-4-子代理一直卡着" data-id="zh-10-4-子代理一直卡着" data-parent="zh-10-排查手册" data-title="10. 排查手册 › 子代理一直卡着"><span class="num">10.4</span>子代理一直卡着</a></li>
 <li class="lvl-2"><a href="#zh-10-5-倒计时显示不对" data-id="zh-10-5-倒计时显示不对" data-parent="zh-10-排查手册" data-title="10. 排查手册 › 倒计时显示不对"><span class="num">10.5</span>倒计时显示不对</a></li>
 <li class="lvl-1"><a href="#zh-11-速查表" data-id="zh-11-速查表" data-title="11. 速查表"><span class="num">11</span>速查表</a></li>
+<li class="nav-label">新版功能</li>
+<li class="lvl-1"><a href="#zh-12-插件页与保护范围" data-id="zh-12-插件页与保护范围" data-title="12. 插件页、文件保护与移动端"><span class="num">12</span>插件页、文件保护与移动端</a></li>
+<li class="lvl-2"><a href="#zh-12-1-插件页概述与设置" data-id="zh-12-1-插件页概述与设置" data-parent="zh-12-插件页与保护范围" data-title="12. 插件页、文件保护与移动端 › 插件页概述与设置"><span class="num">12.1</span>插件页概述与设置</a></li>
+<li class="lvl-2"><a href="#zh-12-2-文件保护" data-id="zh-12-2-文件保护" data-parent="zh-12-插件页与保护范围" data-title="12. 插件页、文件保护与移动端 › 文件保护"><span class="num">12.2</span>文件保护</a></li>
+<li class="lvl-2"><a href="#zh-12-3-移动端-im-审批" data-id="zh-12-3-移动端-im-审批" data-parent="zh-12-插件页与保护范围" data-title="12. 插件页、文件保护与移动端 › 移动端 / IM 审批"><span class="num">12.3</span>移动端 / IM 审批</a></li>
+<li class="lvl-2"><a href="#zh-12-4-dsh-0-4-0-取消语义" data-id="zh-12-4-dsh-0-4-0-取消语义" data-parent="zh-12-插件页与保护范围" data-title="12. 插件页、文件保护与移动端 › DSH 0.4.0 取消语义"><span class="num">12.4</span>DSH 0.4.0 取消语义</a></li>
 <li class="nav-label">附录</li>
 <li class="lvl-1"><a href="#zh-附录-a-owner-背后的机制" data-id="zh-附录-a-owner-背后的机制" data-title="附录 A：owner 背后的机制">附录 A：owner 背后的机制</a></li>
 <li class="lvl-2"><a href="#zh-a-1-effect-的寿命契约" data-id="zh-a-1-effect-的寿命契约" data-parent="zh-附录-a-owner-背后的机制" data-title="附录 A：owner 背后的机制 › A.1 effect 的寿命契约">A.1 effect 的寿命契约</a></li>
@@ -396,7 +402,7 @@ footer.doc-foot{margin-top:var(--space-7);padding-top:var(--space-4);border-top:
 <li class="lvl-2"><a href="#en-8-4-how-it-relates-to-the-rest-of-dsh" data-id="en-8-4-how-it-relates-to-the-rest-of-dsh" data-parent="en-8-the-security-boundary" data-title="8. The security boundary › How it relates to the rest of DSH"><span class="num">8.4</span>How it relates to the rest of DSH</a></li>
 <li class="nav-label">Engineering and troubleshooting</li>
 <li class="lvl-1"><a href="#en-9-the-code-map-how-changes-take-effect-and-tests" data-id="en-9-the-code-map-how-changes-take-effect-and-tests" data-title="9. The code map, how changes take effect, and tests"><span class="num">9</span>The code map, how changes take effect, and tests</a></li>
-<li class="lvl-2"><a href="#en-9-1-what-each-of-the-four-files-owns" data-id="en-9-1-what-each-of-the-four-files-owns" data-parent="en-9-the-code-map-how-changes-take-effect-and-tests" data-title="9. The code map, how changes take effect, and tests › What each of the four files owns"><span class="num">9.1</span>What each of the four files owns</a></li>
+<li class="lvl-2"><a href="#en-9-1-file-map" data-id="en-9-1-file-map" data-parent="en-9-the-code-map-how-changes-take-effect-and-tests" data-title="9. The code map, how changes take effect, and tests › What each of the four files owns"><span class="num">9.1</span>What each of the four files owns</a></li>
 <li class="lvl-2"><a href="#en-9-2-which-file-to-change-and-how-the-change-lands" data-id="en-9-2-which-file-to-change-and-how-the-change-lands" data-parent="en-9-the-code-map-how-changes-take-effect-and-tests" data-title="9. The code map, how changes take effect, and tests › Which file to change, and how the change lands"><span class="num">9.2</span>Which file to change, and how the change lands</a></li>
 <li class="lvl-2"><a href="#en-9-3-how-to-check-it-is-really-running" data-id="en-9-3-how-to-check-it-is-really-running" data-parent="en-9-the-code-map-how-changes-take-effect-and-tests" data-title="9. The code map, how changes take effect, and tests › How to check it is really running"><span class="num">9.3</span>How to check it is really running</a></li>
 <li class="lvl-1"><a href="#en-10-troubleshooting" data-id="en-10-troubleshooting" data-title="10. Troubleshooting"><span class="num">10</span>Troubleshooting</a></li>
@@ -406,6 +412,12 @@ footer.doc-foot{margin-top:var(--space-7);padding-top:var(--space-4);border-top:
 <li class="lvl-2"><a href="#en-10-4-a-subagent-hangs" data-id="en-10-4-a-subagent-hangs" data-parent="en-10-troubleshooting" data-title="10. Troubleshooting › A subagent hangs"><span class="num">10.4</span>A subagent hangs</a></li>
 <li class="lvl-2"><a href="#en-10-5-the-countdown-looks-wrong" data-id="en-10-5-the-countdown-looks-wrong" data-parent="en-10-troubleshooting" data-title="10. Troubleshooting › The countdown looks wrong"><span class="num">10.5</span>The countdown looks wrong</a></li>
 <li class="lvl-1"><a href="#en-11-quick-reference" data-id="en-11-quick-reference" data-title="11. Quick reference"><span class="num">11</span>Quick reference</a></li>
+<li class="nav-label">New in 0.6</li>
+<li class="lvl-1"><a href="#en-12-plugin-page-and-scope" data-id="en-12-plugin-page-and-scope" data-title="12. Plugin page, file protection and mobile review"><span class="num">12</span>Plugin page, file protection and mobile review</a></li>
+<li class="lvl-2"><a href="#en-12-1-plugin-page-overview-and-settings" data-id="en-12-1-plugin-page-overview-and-settings" data-parent="en-12-plugin-page-and-scope" data-title="12. Plugin page, file protection and mobile review › Plugin page overview and settings"><span class="num">12.1</span>Plugin page overview and settings</a></li>
+<li class="lvl-2"><a href="#en-12-2-file-protection" data-id="en-12-2-file-protection" data-parent="en-12-plugin-page-and-scope" data-title="12. Plugin page, file protection and mobile review › File protection"><span class="num">12.2</span>File protection</a></li>
+<li class="lvl-2"><a href="#en-12-3-mobile-im-review" data-id="en-12-3-mobile-im-review" data-parent="en-12-plugin-page-and-scope" data-title="12. Plugin page, file protection and mobile review › Mobile / IM review"><span class="num">12.3</span>Mobile / IM review</a></li>
+<li class="lvl-2"><a href="#en-12-4-dsh-0-4-0-cancellation" data-id="en-12-4-dsh-0-4-0-cancellation" data-parent="en-12-plugin-page-and-scope" data-title="12. Plugin page, file protection and mobile review › DSH 0.4.0 cancellation semantics"><span class="num">12.4</span>DSH 0.4.0 cancellation semantics</a></li>
 <li class="nav-label">Appendix</li>
 <li class="lvl-1"><a href="#en-appendix-a-the-machinery-behind-owner" data-id="en-appendix-a-the-machinery-behind-owner" data-title="Appendix A: the machinery behind owner">Appendix A: the machinery behind owner</a></li>
 <li class="lvl-2"><a href="#en-a-1-the-lifetime-contract-of-an-effect" data-id="en-a-1-the-lifetime-contract-of-an-effect" data-parent="en-appendix-a-the-machinery-behind-owner" data-title="Appendix A: the machinery behind owner › A.1 The lifetime contract of an effect">A.1 The lifetime contract of an effect</a></li>
@@ -428,11 +440,12 @@ footer.doc-foot{margin-top:var(--space-7);padding-top:var(--space-4);border-top:
       </div>
     </div>
     <div class="doc-head">
-<h1 data-zh="dsh-hitl 使用与实现说明" data-en="dsh-hitl: Usage and Implementation">dsh-hitl 使用与实现说明</h1>
+<h1 data-zh="DeepSeek Harness 人工审核 · 使用与实现说明" data-en="DeepSeek Harness Human Review · Usage and Implementation">DeepSeek Harness 人工审核 · 使用与实现说明</h1>
     </div>
     <article class="doc lang-zh" data-lang="zh">
 <h2 id="zh-关于这份文档">关于这份文档</h2>
 <p>dsh-hitl 插件用于给 DeepSeek Harness（下称 DSH）里的工具调用加一道人工审核：某次调用在真正执行之前停下来，把打算做的事整理成一张卡片送到浏览器，等人回答，再把回答变成 DSH 能理解的执行前决策。</p>
+<p>本文覆盖到 dsh-hitl 0.6.1（DSH 0.4.0-rc.1）；插件页、文件保护、移动端与取消语义见第 12 章。</p>
 <p>这份文档写给两类读者。</p>
 <p><strong>第一类是插件作者</strong>，手上有一个会改文件、跑命令、调外部服务的工具，希望人工审核后再执行工具。你需要读第 1 到 5 章，第 7 章讲人的操作会变成什么结果，第 10 章是一份排查手册。第 6 章讲界面层，读不读都不影响你把工具挂上去。</p>
 <p><strong>第二类是想弄懂它内部结构、准备改源码的人</strong>。在第 5 章的基础上继续读第 6、8、9 章和两个附录，那里有传输层、状态机细节、以及几个容易想错的地方。</p>
@@ -451,6 +464,7 @@ footer.doc-foot{margin-top:var(--space-7);padding-top:var(--space-4);border-top:
 <li><a href="#zh-9-代码地图-改动生效与测试">代码地图、改动生效与测试</a></li>
 <li><a href="#zh-10-排查手册">排查手册</a></li>
 <li><a href="#zh-11-速查表">速查表</a></li>
+<li><a href="#zh-12-插件页与保护范围">插件页、文件保护与移动端</a></li>
 </ol>
 <ul class="toc-list">
 <li><a href="#zh-附录-a-owner-背后的机制">附录 A：<code>owner</code> 背后的机制</a></li>
@@ -510,7 +524,7 @@ footer.doc-foot{margin-top:var(--space-7);padding-top:var(--space-4);border-top:
 <p>宿主上有一个只读接口，用来回答"现在到底挂了什么"：</p>
 <div class="code-block"><div class="code-head"><span class="code-lang">Shell</span><button type="button" class="copy" aria-label="复制这段代码" data-copy="复制">复制</button></div><pre><code>curl -s http://127.0.0.1:3081/dsh-hitl/status
 </code></pre></div>
-<p>返回内容里有四项：当前连着的浏览器数、本进程签发过的令牌数、正在生效的挂载清单、以及还没结算的请求。看到你挂的工具出现在清单里，说明挂载生效了。</p>
+<p>返回内容包含当前连接的浏览器数、已签发令牌数、生效的挂载清单（<code>protecting</code>）、待处理请求（<code>pending</code>）、文件保护配置（<code>fileProtect</code>）和移动端状态（<code>mobile</code>）。看到你挂的工具出现在 <code>protecting</code> 里，说明挂载生效了。插件页设置标签使用的摘要接口是 <code>GET /dsh-hitl/config</code>，需要页面令牌；它返回同样的保护与移动端摘要。</p>
 <p>清单是拿当前时刻的样例 <code>exec</code> 逐条跑 matcher 得来的，所以谓词型 matcher 也会出现在里面。如果清单是空的，去宿主日志里找 <code>dsh-hitl:</code> 前缀的警告（§4.7）。</p>
 <h3 id="zh-2-4-在插件代码里挂载">2.4 在插件代码里挂载</h3>
 <p>如果你正在写插件，想让自己的工具带上这道确认，做法是在 <code>apply</code> 里挂：</p>
@@ -616,7 +630,7 @@ export function apply(ctx) {
 <h2 id="zh-4-挂载层-哪些工具要先问人">4. 挂载层：哪些工具要先问人</h2>
 <p>挂载层决定的是"名单"：哪个工具要拦、拦下来之后卡片长什么样。这一层的工作全部通过一个服务对象完成，挂上去之后长期有效，直到被显式撤销。</p>
 <h3 id="zh-4-1-服务-api">4.1 服务 API</h3>
-<p>插件往 DSH 里注册了一个名为 <code>hitl</code> 的服务，对外只有四个成员：</p>
+<p>插件往 DSH 里注册了一个名为 <code>hitl</code> 的服务，对外提供以下成员：</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -635,6 +649,21 @@ export function apply(ctx) {
 <td><code>unprotect</code></td>
 <td><code>(matcher) =&gt; boolean</code></td>
 <td>按 matcher 的描述找到对应挂载并移除</td>
+</tr>
+<tr>
+<td><code>protectPath</code></td>
+<td><code>(path, options?, owner?) =&gt; () =&gt; void</code></td>
+<td>保护一个文件、目录或通配符路径；返回撤销函数，并可按 owner 绑定生命周期</td>
+</tr>
+<tr>
+<td><code>unprotectPath</code></td>
+<td><code>(path) =&gt; number</code></td>
+<td>按路径原文移除受保护路径规则</td>
+</tr>
+<tr>
+<td><code>listPaths</code></td>
+<td><code>() =&gt; ProtectedPathInfo[]</code></td>
+<td>列出当前所有受保护路径规则，供诊断与插件设置页读取</td>
 </tr>
 <tr>
 <td><code>list</code></td>
@@ -1098,7 +1127,7 @@ newText: renderValue(args[after]),
 path 找不到           → 标签显示&quot;变更 (undefined)&quot;
 </code></pre></div>
 <p><code>before</code> / <code>after</code> 取不到通常是配置写错了。另一种情况是这个工具本来就没有旧文本：<code>write</code> 只在新建或覆盖时给出内容。硬配 diff 只会得到左边一片 <code>(undefined)</code>，这种卡更适合直接把 <code>content</code> 当正文展示，也就是什么都不配，走默认规则。</p>
-<p><strong>0.2.1 有一个行为要留意</strong>：默认字段在推断 <code>render</code> 时也会看见这个挂载级 <code>diff</code>，于是 <code>before</code> / <code>after</code> 之外的参数不会消失，而是各自变成同一个 diff。</p>
+<p><strong>挂载级 <code>diff</code> 的作用范围</strong>：默认字段在推断 <code>render</code> 时也会看见这个挂载级 <code>diff</code>，因此 <code>before</code> / <code>after</code> 之外的参数不会消失，而是各自变成同一个 diff。需要多个独立字段时请显式写 <code>fields</code>。</p>
 <div class="code-block"><div class="code-head"><span class="code-lang">JavaScript</span><button type="button" class="copy" aria-label="复制这段代码" data-copy="复制">复制</button></div><pre><code>// edit 还有 file_path；配挂载级 diff 会得到两张一样的 diff
 ctx.hitl.protect('edit', { diff: { path: 'file_path', before: 'old_string', after: 'new_string' } })
 </code></pre></div>
@@ -2269,19 +2298,23 @@ instead of rendering a second copy that could drift.
 </table></div>
 <h2 id="zh-9-代码地图-改动生效与测试">9. 代码地图、改动生效与测试</h2>
 <p>前面几章讲行为，这一章讲它怎么被组织、改了之后怎么生效、以及行为被什么锁住。</p>
-<h3 id="zh-9-1-四个文件各管什么">9.1 四个文件各管什么</h3>
+<h3 id="zh-9-1-文件地图">9.1 文件地图</h3>
 <div class="code-block"><div class="code-head"><span class="code-lang">TEXT</span><button type="button" class="copy" aria-label="复制这段代码" data-copy="复制">复制</button></div><pre><code>dsh-hitl/
-├── index.js                666   宿主半：服务 + 门禁 + 倒计时/持握 + SSE/决策路由 + 令牌注入
-├── client.js              1918   浏览器半：决策面板 + 帧级浮层（自包含 classic script，无 import）
+├── index.js               1209   宿主半：服务 + 门禁 + 文件保护 + 倒计时/持握 + 移动端桥接 + SSE/决策路由 + /config + 令牌注入
+├── client.js              2656   浏览器半：决策面板 + 帧级浮层 + 插件设置页保护概览（自包含 classic script，无 import）
 ├── lib/                          宿主半的纯逻辑：不碰 Cordis、不碰 DOM，可单独跑测试
-│   ├── protocol.js         195   帧与上行校验、上限、错误码（协议规范的唯一出处）
+│   ├── protocol.js         195   帧与上行校验、上限、错误码
 │   ├── resolve.js          363   matcher 编译、挂载选项归一化与诊断
-│   ├── fields.js           449   默认提案推导、diff 配对、计算字段解析、决策 → 模型可见文本
-│   └── pending.js          217   待决策状态机（可注入时钟）：倒计时、持握、恰好一次的结算
-├── locale/{en,zh}.json       6   插件列表里的名字与简介
-├── tests/                        零依赖 Node 测试，共 167 个用例
+│   ├── fields.js           449   默认提案、diff 配对、计算字段、决策文本
+│   ├── files.js            651   受保护路径、变更路径提取、shell 扫描与路径匹配
+│   ├── mobile.js           362   移动端紧凑视图、Markdown 摘要与答案映射
+│   └── pending.js          217   待决策状态机：倒计时、持握、恰好一次的结算
+├── detail/                       插件页概述文档与截图
+├── locale/{en,zh}.json       7   插件列表里的名字与简介
+├── docs/                         详细配置、高级用法与开发文档（不随 npm 包发布）
+├── tests/                        零依赖 Node 测试，共 236 个用例
 ├── package.json             68   清单：exports / dsh.bundle.patch / dsh.client / icon
-└── cordis.patch.yml         17   bundle 的配置层（插入 id 为 hitl 的那一行）
+└── cordis.patch.yml         18   bundle 的配置层（插入 id 为 hitl 的那一行）
 </code></pre></div>
 <p>这个切法由三条约束推出来：</p>
 <ul>
@@ -2323,22 +2356,13 @@ instead of rendering a second copy that could drift.
 </table></div>
 <h3 id="zh-9-3-怎么验证它真的在跑">9.3 怎么验证它真的在跑</h3>
 <div class="code-block"><div class="code-head"><span class="code-lang">Shell</span><button type="button" class="copy" aria-label="复制这段代码" data-copy="复制">复制</button></div><pre><code>node --check index.js client.js lib/*.js     # 语法
-npm test                                     # 167 个纯函数/状态机/通道用例，零依赖
+npm test                                     # 236 个纯函数/状态机/通道用例，零依赖
 npm run check                                # 上面两步合起来
 </code></pre></div>
 <p>宿主半的诊断日志统一带 <code>dsh-hitl:</code> 前缀。想看宿主状态：</p>
 <div class="code-block"><div class="code-head"><span class="code-lang">Shell</span><button type="button" class="copy" aria-label="复制这段代码" data-copy="复制">复制</button></div><pre><code>curl -s http://127.0.0.1:3081/dsh-hitl/status
 </code></pre></div>
-<p>README 里那张文件结构表的每个行数都被测试盯着：</p>
-<div class="code-block"><div class="code-head"><span class="code-lang">JavaScript</span><button type="button" class="copy" aria-label="复制这段代码" data-copy="复制">复制</button></div><pre><code>// tests/docs.test.js
-/**
- * The counts exist for readers deciding where to start reading;
- * a stale number is a small lie that costs a reader real time,
- * so each one is asserted against the filesystem instead of trusted.
- */
-const lineCount = relative =&gt; read(relative).split('\n').length - 1
-</code></pre></div>
-<p>过期的数字会误导读者判断从哪里开始读，所以每个数字都对文件系统断言，而不是信任。</p>
+<p>文件结构与完整开发说明现在放在仓库的 <code>docs/development.zh.md</code>；README 只保留快速上手与文档入口。文档测试会检查 README 标题、语言链接、Landing page 链接和详细指南链接。</p>
 <h2 id="zh-10-排查手册">10. 排查手册</h2>
 <p>下面按症状组织。先给出速查表，再展开几个最常见的情况。</p>
 <div class="table-wrap"><table>
@@ -2519,6 +2543,45 @@ const lineCount = relative =&gt; read(relative).split('\n').length - 1
 </tr>
 </tbody>
 </table></div>
+<h2 id="zh-12-插件页与保护范围">12. 插件页、文件保护与移动端</h2>
+<p>0.4.0 之后，插件页和移动端也接入了同一套人工审核流程。安装后可以在 DSH 侧栏的「插件 → 人工审核」里看到概述和设置。</p>
+<h3 id="zh-12-1-插件页概述与设置">12.1 插件页概述与设置</h3>
+<p>概述页由包里的 <code>detail/OVERVIEW.zh.md</code> 提供，说明插件用途、截图和使用方法。设置页注册在 <code>plugins.bundle.config</code>，展示当前保护范围：</p>
+<ul>
+<li>受保护的工具（<code>protecting</code> 列表）与挂载选项摘要；</li>
+<li>受保护的文件规则（<code>fileProtect.paths</code>）及是否生效；</li>
+<li>移动端是否开启、排版格式和官方问答通道状态。</li>
+</ul>
+<p>设置页目前是只读摘要，前端尚未开放开关和编辑。要增删受保护的工具或文件，请与 AI 对话，让它帮你修改 DSH 配置里的 <code>hitl</code> 项。设置页读取的是带页面令牌的 <code>GET /dsh-hitl/config</code>；终端调试用的 <code>/dsh-hitl/status</code> 仍然只认回环地址。</p>
+<h3 id="zh-12-2-文件保护">12.2 文件保护</h3>
+<p><code>fileProtect</code> 按路径保护文件、文件夹和通配符，默认只拦变更、不拦读取：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">YAML</span><button type="button" class="copy" aria-label="复制这段代码" data-copy="复制">复制</button></div><pre><code>- id: hitl
+  config:
+    fileProtect:
+      enabled: true
+      bash: true
+      paths:
+        - path: ~/notes/**
+          label: 我的笔记
+</code></pre></div>
+<p>也可以用服务 API：<code>ctx.hitl.protectPath(path, options?, owner?)</code>；规则可以用 <code>ctx.hitl.listPaths()</code> 查看，用 <code>unprotectPath(path)</code> 移除。命中的工具调用会复用同一张决策卡，卡片默认只读显示受保护路径和将要写入的内容；shell 命令会做保守的路径扫描。它只负责在操作开始前询问，不是沙箱，也不是备份。</p>
+<h3 id="zh-12-3-移动端-im-审批">12.3 移动端 / IM 审批</h3>
+<p>只要组合里存在 DSH 官方的 <code>userQuestions</code> 服务，每个待决策请求还会通过 <code>user-questions/request</code> 通道发成一条问题。QQ、飞书等实现官方问答接口的适配器会把它发到会话绑定的聊天窗口，并支持内联按钮或编号选择。</p>
+<ul>
+<li><code>mobile.enabled</code> 控制是否启用，<code>mobile.format</code> 可选 <code>plain</code>（默认）或 <code>markdown</code>；</li>
+<li><code>mobile.maxChars</code> / <code>maxLines</code> 控制紧凑视图，超长时提供【查看全文】，展开后按 <code>expandedMaxChars</code> / <code>expandedMaxLines</code> 重发；</li>
+<li>移动端和网页面板共享同一个 pending 请求，先答先赢；网页先答会 abort 官方问题；</li>
+<li>官方 <code>userQuestions.ask</code> 不接受 subagent 调用者，所以子代理请求只在网页面板处理；</li>
+<li>DSH 0.4.0 起，用户关闭没有工具调用 ID 的官方问题卡会以 <code>ASK_CANCELLED</code> 拒绝；HITL 把它当作正常撤回，自己的卡片继续等待。</li>
+</ul>
+<h3 id="zh-12-4-dsh-0-4-0-取消语义">12.4 DSH 0.4.0 取消语义</h3>
+<p>DSH 0.4.0 会在异步 pre-execute 门禁结束后再次检查调用取消。dsh-hitl 现在：</p>
+<ul>
+<li>调用信号已经取消，或在异步计算字段解析期间取消时，直接返回取消，不再弹卡或发起移动端问题；</li>
+<li>等待期间信号取消，仍会撤回请求并广播 settled；</li>
+<li>移动端桥接把 <code>ASK_CANCELLED</code> 当作预期的正常撤回，不记入 <code>mobile.lastError</code>。</li>
+</ul>
+
 <h2 id="zh-附录-a-owner-背后的机制">附录 A：<code>owner</code> 背后的机制</h2>
 <p>这一节解释 §4.4 里那条规则背后的机制：<code>owner</code> 为什么能自动解绑，以及一种看起来等价、其实会静默失效的写法。只想会用的话，§4.4 就够了。</p>
 <h3 id="zh-a-1-effect-的寿命契约">A.1 effect 的寿命契约</h3>
@@ -2732,11 +2795,12 @@ the type projection, consumer key face, and Host forwarding loop all derive from
 因为线是窄的     → 提案必须在宿主侧算好，前端只做渲染
 </code></pre></div>
 <p>第三行对应 §5.4 的计算字段：内容在宿主侧算好再推给浏览器，前端只负责渲染。浏览器半因此不需要读磁盘，也不需要访问外部服务，能拿到的信息仅限于宿主愿意给的那些。</p>
-      <footer class="doc-foot"><p>本页由同名 Markdown 手册转换生成，内容与 <code>dsh-hitl-使用说明.md</code> 一致；文中配图沿用原文档的相对路径。</p></footer>
+      <footer class="doc-foot"><p>本页是 dsh-hitl 0.6.1 的中文使用与实现说明，覆盖 DSH 0.4.0-rc.1 的当前行为。</p></footer>
     </article>
     <article class="doc lang-en" data-lang="en">
 <h2 id="en-about-this-document">About this document</h2>
 <p>dsh-hitl is a plugin for adding a human review step to tool calls in DeepSeek Harness (DSH). A call stops just before it runs, what it intends to do is turned into a card and sent to the browser, a person answers, and that answer becomes a pre-execution decision DSH understands.</p>
+<p>This manual covers dsh-hitl 0.6.1 (DSH 0.4.0-rc.1); the plugin page, file protection, mobile review and cancellation semantics are in chapter 12.</p>
 <p>This document is written for two kinds of readers.</p>
 <p><strong>The first is a plugin author</strong> who owns a tool that writes files, runs commands, or calls an external service, and who wants a human review before the tool runs. Read chapters 1 to 5. Chapter 7 explains what a person's action turns into, and chapter 10 is a troubleshooting guide. Chapter 6 covers the interface layer; you can skip it and still get your tool mounted.</p>
 <p><strong>The second is a reader who wants to understand the internals, or is about to change the source.</strong> On top of chapter 5, read chapters 6, 8, and 9 plus the two appendices: that is where the transport layer, the state-machine details, and a few easy-to-get-wrong points live.</p>
@@ -2755,6 +2819,7 @@ the type projection, consumer key face, and Host forwarding loop all derive from
 <li><a href="#en-9-the-code-map-how-changes-take-effect-and-tests">The code map, how changes take effect, and tests</a></li>
 <li><a href="#en-10-troubleshooting">Troubleshooting</a></li>
 <li><a href="#en-11-quick-reference">Quick reference</a></li>
+<li><a href="#en-12-plugin-page-and-scope">Plugin page, file protection and mobile review</a></li>
 </ol>
 <ul class="toc-list">
 <li><a href="#en-appendix-a-the-machinery-behind-owner">Appendix A: the machinery behind <code>owner</code></a></li>
@@ -2814,7 +2879,7 @@ the type projection, consumer key face, and Host forwarding loop all derive from
 <p>The host exposes a read-only endpoint that answers "what is mounted right now":</p>
 <div class="code-block"><div class="code-head"><span class="code-lang">Shell</span><button type="button" class="copy" aria-label="Copy this code" data-copy="Copy">Copy</button></div><pre><code>curl -s http://127.0.0.1:3081/dsh-hitl/status
 </code></pre></div>
-<p>The response has four parts: how many browsers are connected, how many tokens this process has issued, the list of mounts in effect, and the requests that have not settled. If your tool shows up in the list, the mount took effect.</p>
+<p>The response includes the connected browser count, the tokens issued by this process, the mounts in effect (<code>protecting</code>), pending requests (<code>pending</code>), file-protection settings (<code>fileProtect</code>), and mobile state (<code>mobile</code>). If your tool shows up under <code>protecting</code>, the mount took effect. The plugin settings tab reads the summary from <code>GET /dsh-hitl/config</code> (page token required), which returns the same protection and mobile summary.</p>
 <p>The list is produced by running each matcher against a sample <code>exec</code> taken at that moment, so predicate matchers appear in it too. If the list is empty, look in the host log for warnings prefixed with <code>dsh-hitl:</code> (§4.7).</p>
 <h3 id="en-2-4-mount-from-plugin-code">2.4 Mount from plugin code</h3>
 <p>If you are writing a plugin and want your own tools to carry this confirmation, mount inside <code>apply</code>:</p>
@@ -2920,7 +2985,7 @@ export function apply(ctx) {
 <h2 id="en-4-the-mounting-layer-which-tools-ask-first">4. The mounting layer: which tools ask first</h2>
 <p>The mounting layer decides the guest list: which tool is intercepted, and what the card looks like afterwards. All of this layer goes through one service object; once mounted it stays in effect until explicitly revoked.</p>
 <h3 id="en-4-1-the-service-api">4.1 The service API</h3>
-<p>The plugin registers a service named <code>hitl</code> with exactly four members:</p>
+<p>The plugin registers a service named <code>hitl</code> with the following members:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -2939,6 +3004,21 @@ export function apply(ctx) {
 <td><code>unprotect</code></td>
 <td><code>(matcher) =&gt; boolean</code></td>
 <td>Find the mounts a matcher describes and remove them</td>
+</tr>
+<tr>
+<td><code>protectPath</code></td>
+<td><code>(path, options?, owner?) =&gt; () =&gt; void</code></td>
+<td>Protect a file, directory or glob path; returns a disposer and can bind to the owner's lifetime</td>
+</tr>
+<tr>
+<td><code>unprotectPath</code></td>
+<td><code>(path) =&gt; number</code></td>
+<td>Remove the protected-path rule with that exact path text</td>
+</tr>
+<tr>
+<td><code>listPaths</code></td>
+<td><code>() =&gt; ProtectedPathInfo[]</code></td>
+<td>List every protected-path rule for diagnostics and the plugin settings page</td>
 </tr>
 <tr>
 <td><code>list</code></td>
@@ -3403,7 +3483,7 @@ newText: renderValue(args[after]),
 path not found           → the label shows &quot;change (undefined)&quot;
 </code></pre></div>
 <p>A missing <code>before</code> / <code>after</code> is usually a config mistake. The other case is a tool that has no "before" text at all: <code>write</code> only supplies content, whether creating or overwriting. Forcing a diff there just yields a left column full of <code>(undefined)</code>; that card is better off showing <code>content</code> as the body, which means configuring nothing and taking the default rule.</p>
-<p><strong>One behaviour to watch in 0.2.1</strong>: when inferring <code>render</code>, the default fields also see this mount-level <code>diff</code>, so arguments other than <code>before</code> / <code>after</code> do not disappear — each of them becomes the same diff.</p>
+<p><strong>Scope of a mount-level <code>diff</code></strong>: when inferring <code>render</code>, the default fields also see the mount-level <code>diff</code>, so arguments other than <code>before</code> / <code>after</code> do not disappear — each becomes the same diff. Use explicit <code>fields</code> when you want independent fields.</p>
 <div class="code-block"><div class="code-head"><span class="code-lang">JavaScript</span><button type="button" class="copy" aria-label="Copy this code" data-copy="Copy">Copy</button></div><pre><code>// edit also has file_path; a mount-level diff yields two identical diffs
 ctx.hitl.protect('edit', { diff: { path: 'file_path', before: 'old_string', after: 'new_string' } })
 </code></pre></div>
@@ -4575,19 +4655,23 @@ instead of rendering a second copy that could drift.
 </table></div>
 <h2 id="en-9-the-code-map-how-changes-take-effect-and-tests">9. The code map, how changes take effect, and tests</h2>
 <p>The previous chapters described behaviour; this one describes how the code is organised, how a change takes effect, and what locks the behaviour in place.</p>
-<h3 id="en-9-1-what-each-of-the-four-files-owns">9.1 What each of the four files owns</h3>
+<h3 id="en-9-1-file-map">9.1 What each file owns</h3>
 <div class="code-block"><div class="code-head"><span class="code-lang">TEXT</span><button type="button" class="copy" aria-label="Copy this code" data-copy="Copy">Copy</button></div><pre><code>dsh-hitl/
-├── index.js                666   host half: service + gate + countdown/hold + SSE/decision routes + token injection
-├── client.js              1918   browser half: decision panel + frame-level notice (self-contained classic script, no import)
+├── index.js               1209   host half: service + gate + file protection + countdown/hold + mobile bridge + SSE/decision routes + /config + token injection
+├── client.js              2656   browser half: decision panel + frame-level notice + plugin-settings protection summary (self-contained classic script, no import)
 ├── lib/                          host-half pure logic: no Cordis, no DOM, testable on its own
-│   ├── protocol.js         195   frames and uplink validation, limits, error codes (single source of the protocol)
+│   ├── protocol.js         195   frames and uplink validation, limits, error codes
 │   ├── resolve.js          363   matcher compilation, mount option normalisation, diagnostics
-│   ├── fields.js           449   default proposal derivation, diff pairing, computed fields, decision → model-visible text
-│   └── pending.js          217   pending state machine (injectable clock): countdown, hold, exactly-once settlement
-├── locale/{en,zh}.json       6   name and description shown in the plugin list
-├── tests/                        zero-dependency Node tests, 167 cases
+│   ├── fields.js           449   default proposal derivation, diff pairing, computed fields, decision text
+│   ├── files.js            651   protected paths, mutation path extraction, shell scanning, path matching
+│   ├── mobile.js           362   compact mobile view, Markdown summary and answer mapping
+│   └── pending.js          217   pending state machine: countdown, hold, exactly-once settlement
+├── detail/                       plugin-page overview documents and screenshots
+├── locale/{en,zh}.json       7   name and description shown in the plugin list
+├── docs/                         detailed configuration, advanced usage and development guides (not published to npm)
+├── tests/                        zero-dependency Node tests, 236 cases
 ├── package.json             68   manifest: exports / dsh.bundle.patch / dsh.client / icon
-└── cordis.patch.yml         17   the bundle's config layer (inserts the row with id `hitl`)
+└── cordis.patch.yml         18   the bundle's config layer (inserts the row with id `hitl`)
 </code></pre></div>
 <p>That split follows from three constraints:</p>
 <ul>
@@ -4629,22 +4713,13 @@ instead of rendering a second copy that could drift.
 </table></div>
 <h3 id="en-9-3-how-to-check-it-is-really-running">9.3 How to check it is really running</h3>
 <div class="code-block"><div class="code-head"><span class="code-lang">Shell</span><button type="button" class="copy" aria-label="Copy this code" data-copy="Copy">Copy</button></div><pre><code>node --check index.js client.js lib/*.js     # syntax
-npm test                                     # 167 pure-function / state-machine / transport cases, zero dependencies
+npm test                                     # 236 pure-function / state-machine / transport cases, zero dependencies
 npm run check                                # both of the above
 </code></pre></div>
 <p>Diagnostics from the host half all carry the <code>dsh-hitl:</code> prefix. To see host state:</p>
 <div class="code-block"><div class="code-head"><span class="code-lang">Shell</span><button type="button" class="copy" aria-label="Copy this code" data-copy="Copy">Copy</button></div><pre><code>curl -s http://127.0.0.1:3081/dsh-hitl/status
 </code></pre></div>
-<p>Every line count in that structure table is asserted by a test:</p>
-<div class="code-block"><div class="code-head"><span class="code-lang">JavaScript</span><button type="button" class="copy" aria-label="Copy this code" data-copy="Copy">Copy</button></div><pre><code>// tests/docs.test.js
-/**
- * The counts exist for readers deciding where to start reading;
- * a stale number is a small lie that costs a reader real time,
- * so each one is asserted against the filesystem instead of trusted.
- */
-const lineCount = relative =&gt; read(relative).split('\n').length - 1
-</code></pre></div>
-<p>A stale number misleads a reader about where to start, so each one is asserted against the filesystem rather than trusted.</p>
+<p>File structure and full development notes now live in <code>docs/development.md</code>; the README keeps quick start and documentation links. The docs test checks README titles, language links, the landing-page link and the guide links.</p>
 <h2 id="en-10-troubleshooting">10. Troubleshooting</h2>
 <p>Organised by symptom. A quick table first, then the most common cases in detail.</p>
 <div class="table-wrap"><table>
@@ -4825,6 +4900,45 @@ const lineCount = relative =&gt; read(relative).split('\n').length - 1
 </tr>
 </tbody>
 </table></div>
+<h2 id="en-12-plugin-page-and-scope">12. Plugin page, file protection and mobile review</h2>
+<p>Since 0.4.0 the plugin page and mobile review join the same human-review flow. After installing, open <strong>Plugins → Human review</strong> in the DSH sidebar for the overview and settings.</p>
+<h3 id="en-12-1-plugin-page-overview-and-settings">12.1 Plugin page overview and settings</h3>
+<p>The overview comes from <code>detail/OVERVIEW.md</code> and explains the plugin, with a screenshot and usage notes. The settings tab is registered on <code>plugins.bundle.config</code> and shows the current scope:</p>
+<ul>
+<li>protected tools (the <code>protecting</code> list) with a mount-option summary;</li>
+<li>protected file rules (<code>fileProtect.paths</code>) and whether they are in effect;</li>
+<li>whether mobile is enabled, the layout format, and the official question-channel status.</li>
+</ul>
+<p>The settings page is a read-only summary for now; editing is not available in the UI yet. To add or remove protected tools or files, ask the AI in conversation to update the <code>hitl</code> entry in your DSH configuration. The page reads <code>GET /dsh-hitl/config</code> with a page token; <code>/dsh-hitl/status</code> for terminal debugging remains loopback-only.</p>
+<h3 id="en-12-2-file-protection">12.2 File protection</h3>
+<p><code>fileProtect</code> protects files, folders and glob paths and only gates mutations, not reads:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">YAML</span><button type="button" class="copy" aria-label="Copy this code" data-copy="Copy">Copy</button></div><pre><code>- id: hitl
+  config:
+    fileProtect:
+      enabled: true
+      bash: true
+      paths:
+        - path: ~/notes/**
+          label: My notes
+</code></pre></div>
+<p>The service API is <code>ctx.hitl.protectPath(path, options?, owner?)</code>; inspect rules with <code>ctx.hitl.listPaths()</code> and remove one with <code>unprotectPath(path)</code>. A matching tool call reuses the same decision card, showing the protected path and the pending write read-only by default; shell commands get a conservative path scan. It asks before the action starts and is neither a sandbox nor a backup.</p>
+<h3 id="en-12-3-mobile-im-review">12.3 Mobile / IM review</h3>
+<p>When the composition has DSH's official <code>userQuestions</code> service, every pending request is also offered as a question through <code>user-questions/request</code>. Adapters for QQ, Feishu/Lark and others deliver it to the Session's bound chat with inline buttons or numbered choices.</p>
+<ul>
+<li><code>mobile.enabled</code> turns it on; <code>mobile.format</code> is <code>plain</code> (default) or <code>markdown</code>;</li>
+<li><code>mobile.maxChars</code> / <code>maxLines</code> bound the compact view; when truncated, <b>Show full text</b> resends it with <code>expandedMaxChars</code> / <code>expandedMaxLines</code>;</li>
+<li>mobile and the web panel share one pending request: first answer wins, and a web answer aborts the official question;</li>
+<li><code>userQuestions.ask</code> rejects subagent callers, so subagent requests stay in the web panel;</li>
+<li>since DSH 0.4.0, dismissing an official question without a tool-call ID rejects it with <code>ASK_CANCELLED</code>; HITL treats that as a normal dismissal and keeps its own card waiting.</li>
+</ul>
+<h3 id="en-12-4-dsh-0-4-0-cancellation">12.4 DSH 0.4.0 cancellation semantics</h3>
+<p>DSH 0.4.0 rechecks cancellation after async pre-execute gates. dsh-hitl now:</p>
+<ul>
+<li>returns cancel without opening a card or starting a mobile question when the call signal is already aborted, including during async field resolution;</li>
+<li>still withdraws the request and broadcasts a settled frame when the signal aborts while waiting;</li>
+<li>treats <code>ASK_CANCELLED</code> in the mobile bridge as an expected normal dismissal, not a <code>mobile.lastError</code>.</li>
+</ul>
+
 <h2 id="en-appendix-a-the-machinery-behind-owner">Appendix A: the machinery behind <code>owner</code></h2>
 <p>This appendix explains the mechanism behind the rule in §4.4: why <code>owner</code> can release a mount automatically, and why one form that looks equivalent silently fails. If you only want to use it, §4.4 is enough.</p>
 <h3 id="en-a-1-the-lifetime-contract-of-an-effect">A.1 The lifetime contract of an effect</h3>
@@ -5038,7 +5152,7 @@ because the line is its own   → it has to judge &quot;is the page still there&
 because the line is narrow    → the proposal must be computed host-side, and the front end only renders
 </code></pre></div>
 <p>The third line is the computed fields of §5.4: content is worked out host-side and then pushed to the browser, which only renders it. That is why the browser half never needs to read a disk or reach an external service, and why what it can know is limited to what the host chooses to hand over.</p>
-      <footer class="doc-foot"><p>Converted from the matching Markdown manual; the content is identical to <code>dsh-hitl-manual-en.md</code>. Figures keep the relative paths used in the source.</p></footer>
+      <footer class="doc-foot"><p>English usage and implementation manual for dsh-hitl 0.6.1, covering the current behavior on DSH 0.4.0-rc.1.</p></footer>
     </article>
   </main>
 </div>
